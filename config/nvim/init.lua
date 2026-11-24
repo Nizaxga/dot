@@ -34,7 +34,7 @@ vim.o.pumheight = 8
 vim.o.autoread = true
 vim.o.cot = "fuzzy,menu,noselect"
 vim.o.undofile = true
-vim.o.tags = "./tags;,tags" -- `ctags -R .`
+vim.o.tags = "./tags;,tags" -- `ctags -R`
 vim.o.makeprg = "make"
 vim.o.inccommand = "split"
 vim.diagnostic.config({
@@ -93,7 +93,7 @@ require('oil').setup({
     prompt_save_on_select_new_entry = false,
     view_options = { show_hidden = true },
     keymaps = {
-        ['<leader>yp'] = { "actions.yank_entry" },
+        ['yp'] = { "actions.yank_entry" },
         ["!"] = {
             "actions.open_cmdline",
             opts = { shorten_path = false },
@@ -256,7 +256,7 @@ vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "<S-n>", "Nzzzv")
 vim.keymap.set("n", "*", "*zzzv")
 vim.keymap.set("n", "#", "#zzzv")
-vim.keymap.set("n", "yp", function()
+vim.keymap.set("n", "<leader>yp", function()
     local path = vim.fn.expand("%:p")
     vim.fn.setreg("+", path)
     vim.notify("Yanked absolute path: " .. path)
@@ -298,12 +298,6 @@ vim.api.nvim_create_autocmd("BufReadPost", {
         if mark[1] > 0 and mark[1] <= lcount then
             pcall(vim.api.nvim_win_set_cursor, 0, mark)
         end
-    end,
-})
-
-vim.api.nvim_create_autocmd("LspAttach", {
-    callback = function(args)
-        vim.b[args.buf].format_on_save = true
     end,
 })
 
@@ -353,10 +347,7 @@ vim.api.nvim_create_user_command("ConflictQF", function()
     end
     local lines = vim.split(result.stdout, "\n", { trimempty = true })
     local cnt = #lines
-    vim.fn.setqflist({}, " ", {
-        title = string.format("Git Conflicts (%d)", cnt),
-        lines = lines,
-    })
+    vim.fn.setqflist({}, " ", { title = string.format("Git Conflicts (%d)", cnt), lines = lines })
     vim.cmd("copen")
 end, { desc = "Grep all merge conflicts into QFList", })
 
@@ -383,9 +374,6 @@ vim.api.nvim_create_user_command("Rg", function(opts)
         return
     end
     local lines = vim.split(result.stdout, "\n", { trimempty = true })
-    vim.fn.setqflist({}, " ", {
-        title = "Rg: " .. opts.args,
-        lines = lines,
-    })
+    vim.fn.setqflist({}, " ", { title = "Rg: " .. opts.args, lines = lines })
     vim.cmd("copen")
 end, { nargs = "+", })
