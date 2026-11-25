@@ -4,14 +4,13 @@
     foreground:     #ffffff;
     selected:       #4c7899;
     urgent:         #cc6666;
-    font: "IosevkaNLNice Nerd Font 11";
+
+    font: "IosevkaNLNice Nerd Font 14";
 }
 
 window {
     width: 35%;
     background-color: @background;
-    border: 2px;
-    border-radius: 6px;
     border-color: @selected;
     padding: 12px;
 }
@@ -23,7 +22,6 @@ mainbox {
 }
 
 inputbar {
-    border-radius: 6px;
     background-color: @background-alt;
     text-color: @foreground;
     padding: 10px;
@@ -50,7 +48,6 @@ listview {
 }
 
 element {
-    border-radius: 6px;
     background-color: @background;
     text-color: @foreground;
     padding: 6px;

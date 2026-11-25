@@ -1,3 +1,4 @@
+
 {
     "position": "bottom",
     "modules-left": [
@@ -6,6 +7,7 @@
         "sway/scratchpad",
         "sway/window"
     ],
+
     "modules-right": [
         "pulseaudio",
         "network",
@@ -14,137 +16,112 @@
         "cpu",
         "memory",
         "temperature",
-        "sway/language",
         "battery",
         "clock"
     ],
+
     "keyboard-state": {
         "numlock": true,
         "capslock": true,
-        "format": "{name} {icon}",
-        "format-icons": {
-            "locked": "",
-            "unlocked": ""
-        }
+        "format": "{name}"
     },
+
     "sway/mode": {
-        "format": "<span style=\"italic\">{}</span>"
+        "format": "{text}"
     },
+
     "sway/scratchpad": {
-        "format": "{icon} {count}",
+        "format": "SCRATCH {count}",
         "show-empty": false,
-        "format-icons": ["", ""],
         "tooltip": true,
         "tooltip-format": "{app}: {title}"
     },
+
     "mpd": {
-        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
-        "format-disconnected": "Disconnected ",
-        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
-        "unknown-tag": "N/A",
+        "format": "{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S})",
+        "format-disconnected": "MPD nuh uh",
+        "format-stopped": "MPD stopped",
+        "unknown-tag": "nuh uh",
         "interval": 5,
-        "consume-icons": {
-            "on": " "
-        },
-        "random-icons": {
-            "off": "<span color=\"#f53c3c\"></span> ",
-            "on": " "
-        },
-        "repeat-icons": {
-            "on": " "
-        },
-        "single-icons": {
-            "on": "1 "
-        },
-        "state-icons": {
-            "paused": "",
-            "playing": ""
-        },
-        "tooltip-format": "MPD (connected)",
-        "tooltip-format-disconnected": "MPD (disconnected)"
+        "tooltip-format": "MPD connected",
+        "tooltip-format-disconnected": "MPD disconnected"
     },
+
     "idle_inhibitor": {
-        "format": "{icon}",
-        "format-icons": {
-            "activated": "",
-            "deactivated": ""
-        }
+        "format": "IDLE {status}"
     },
+
     "clock": {
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format-alt": "{:%Y-%m-%d}"
+        "format": "{:%H:%M}",
+        "format-alt": "{:%Y-%m-%d}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
     },
+
     "cpu": {
-        "format": "  {usage}%",
+        "format": "CPU {usage}%",
         "tooltip": false
     },
+
     "memory": {
-        "format": "  {}%"
+        "format": "RAM {}%"
     },
+
     "temperature": {
         "critical-threshold": 80,
-        "format": "{icon} {temperatureC}°C",
-        "format-icons": ["", "", ""]
+        "format": "TEMP {temperatureC}°C",
+        "format-critical": "TEMP nuh uh"
     },
+
     "battery": {
         "states": {
             "warning": 30,
             "critical": 15
         },
-        "format": "{icon} {capacity}%",
-        "format-full": "{icon} {capacity}%",
-        "format-charging": " {capacity}%",
-        "format-plugged": " {capacity}%",
-        "format-alt": "{icon} {time}",
-        "format-icons": ["", "", "", "", ""]
+        "format": "BAT {capacity}%",
+        "format-full": "BAT {capacity}%",
+        "format-charging": "BAT {capacity}% charging",
+        "format-plugged": "BAT {capacity}% plugged",
+        "format-alt": "BAT {time}",
+        "format-warning": "BAT nuh uh",
+        "format-critical": "BAT nuh uh"
     },
+
     "battery#bat2": {
         "bat": "BAT2"
     },
+
     "power-profiles-daemon": {
-      "format": "{icon}",
-      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-      "tooltip": true,
-      "format-icons": {
-        "default": "",
-        "performance": "",
-        "balanced": "",
-        "power-saver": ""
-      }
+        "format": "MODE {profile}",
+        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+        "tooltip": true
     },
+
     "network": {
-        "format-wifi": "{essid} ({signalStrength}%) ",
-        "format-ethernet": "{ipaddr}/{cidr} ",
-        "tooltip-format": "{ifname} via {gwaddr} ",
-        "format-linked": "{ifname} (No IP) ",
-        "format-disconnected": "Disconnected ⚠",
+        "format-wifi": "WiFi {essid} ({signalStrength}%)",
+        "format-ethernet": "ETH {ipaddr}/{cidr}",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "format-linked": "NET nuh uh",
+        "format-disconnected": "NET nuh uh",
         "format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
+
     "pulseaudio": {
-        "format": "{icon} {volume}% {format_source}",
-        "format-bluetooth": "{icon} {volume}% {format_source}",
-        "format-bluetooth-muted": "{icon}  {format_source}",
-        "format-muted": " {format_source}",
-        "format-source": " {volume}%",
-        "format-source-muted": "",
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": ["", "", ""]
-        },
+        "format": "VOL {volume}%{format_source}",
+        "format-bluetooth": "VOL BT {volume}%{format_source}",
+        "format-bluetooth-muted": "VOL BT nuh uh",
+        "format-muted": "VOL nuh uh",
+        "format-source": " MIC {volume}%",
+        "format-source-muted": " MIC nuh uh",
         "on-click": "pavucontrol"
     },
+
     "bluetooth": {
-        "format": " {status}",
-        "format-disabled": " Off",
-        "format-off": " Off",
-        "format-on": " On",
-        "format-connected": " {num_connections}",
-        "format-connected-battery": " {device_battery_percentage}%",
+        "format": "BT {status}",
+        "format-disabled": "BT nuh uh",
+        "format-off": "BT nuh uh",
+        "format-on": "BT On",
+        "format-connected": "BT {num_connections}",
+        "format-connected-battery": "BT {device_battery_percentage}%",
         "tooltip-format": "{controller_alias}\n{device_enumerate}",
         "tooltip-format-connected": "{controller_alias}\n{device_enumerate}",
         "on-click": "blueman-manager",

@@ -1,8 +1,9 @@
+
 * {
     font-family: "IosevkaNLNice Nerd Font";
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 500;
-    color: #FFFFFF;
+    color: #E0E0E0;
     min-height: 0;
     border: none;
     border-radius: 0;
@@ -19,6 +20,8 @@ window#waybar {
     background: transparent;
     padding: 0 6px;
 }
+
+/* ── Module spacing ────────────────────────── */
 
 #workspaces,
 #mode,
@@ -42,26 +45,41 @@ window#waybar {
 
 #workspaces {
     padding: 0 3px;
+    color: #689DCA;
 }
 
 #workspaces button {
     background: transparent;
+    color: #9299A1;
     padding: 0 10px;
     margin: 3px 2px;
     border: 1px solid transparent;
 }
 
 #workspaces button.focused {
-    background: #285577;
-    border: 1px solid #285577;
+    background: #34495E;
+    color: #FFFFFF;
+    border: 1px solid #689DCA;
 }
 
 #workspaces button:hover {
     background: #303A42;
-    border: 1px solid #3B6A8C;
+    color: #75BFC4;
+    border: 1px solid #689DCA;
 }
 
 #workspaces button.urgent {
+    background: #4A2929;
+    color: #D47777;
+    border: 1px solid #D47777;
+}
+
+/* ── Window and mode ───────────────────────── */
+
+#mode,
+#scratchpad,
+#window {
+    color: #75BFC4;
 }
 
 /* ── System information ────────────────────── */
@@ -69,32 +87,54 @@ window#waybar {
 #clock {
     font-weight: 600;
     padding: 0 12px;
+    color: #E0E0E0;
 }
 
-#cpu,
-#memory,
-#temperature {
-}
-
-#network,
-#bluetooth,
 #pulseaudio {
+    color: #B39BC8;
+}
+
+#network {
+    color: #75BFC4;
+}
+
+#bluetooth {
+    color: #689DCA;
+}
+
+#power-profiles-daemon {
+    color: #D6AD72;
+}
+
+#cpu {
+    color: #8EBC8A;
+}
+
+#memory {
+    color: #D6AD72;
+}
+
+#temperature {
+    color: #D47777;
 }
 
 #battery {
+    color: #8EBC8A;
 }
 
 #battery.warning {
+    color: #D6AD72;
 }
 
 #battery.critical {
+    color: #D47777;
 }
 
-#idle_inhibitor,
-#power-profiles-daemon:hover {
+#idle_inhibitor {
+    color: #9299A1;
 }
 
-/* ── Hover ────────────────────────────────── */
+/* ── Hover ─────────────────────────────────── */
 
 #network:hover,
 #bluetooth:hover,
@@ -103,24 +143,19 @@ window#waybar {
 #cpu:hover,
 #memory:hover,
 #clock:hover,
-#idle_inhibitor:hover {
+#idle_inhibitor:hover,
+#power-profiles-daemon:hover {
     background: #303A42;
 }
 
-/* ── Tooltips ─────────────────────────────── */
+/* ── Tooltips ──────────────────────────────── */
 
 tooltip {
     background: #1B2024;
-    border: 1px solid #3B6A8C;
-    border-radius: 8px;
+    border: 1px solid #689DCA;
 }
 
 tooltip label {
+    color: #E0E0E0;
     padding: 4px;
 }
-
-/* @keyframes blink { */
-/*     to { */
-/*         background: #bf616a; */
-/*     } */
-/* } */

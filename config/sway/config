@@ -1,4 +1,4 @@
-font pango:IosevkaNLNice Nerd Font Medium 10
+font pango:IosevkaNLNice Nerd Font Medium 11
 
 set $mod      Mod4
 set $left     h
@@ -8,26 +8,17 @@ set $right    l
 set $term     ghostty
 
 set $appMenu  rofi -show drun -theme ~/.dot/config/rofi/sway.rasi
+
 set $clipMenu ~/.dot/Scripts/wmenu-clip
 exec mako
 exec waybar
 exec dbus-update-activation-environment
 exec blueman-applet
-
 exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
 
-default_border pixel 1
-default_floating_border pixel 1
-
-gaps inner 2
-gaps outer 2
-
 focus_follows_mouse yes
 mouse_warping container
-
-corner_radius 8
-blur enable
 
 bindsym $mod+$left          focus left
 bindsym $mod+$right         focus right
@@ -104,6 +95,7 @@ bindsym $mod+Shift+q    exec swaymsg exit
 
 for_window [app_id="pavucontrol"] floating enable
 for_window [window_role="dialog"] floating enable
+
 floating_modifier $mod normal
 
 input type:touchpad {
@@ -114,14 +106,16 @@ input type:touchpad {
 input * {
     xkb_layout us,th
     xkb_options grp:caps_toggle
-    scroll_factor 0.5
-    repeat_delay 150
+    scroll_factor 0.4
+    repeat_delay 200
 }
 
 output * {
-    bg ~/Pictures/Wallpapers/yoru-darker-gray-bg.jpg fill
-    scale 1.25
+    bg ~/Pictures/Wallpapers/Window-Wallaper/ThinkpadX1/ThinkPad-X1_wallpaper_3000x2000.png fill
+    scale 1.1
 }
+
+seat seat0 xcursor_theme breeze_cursors 20
 
 output HDMI-A-1 mode 2560x1440@144.000Hz
 
