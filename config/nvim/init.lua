@@ -39,7 +39,7 @@ vim.o.makeprg = "make"
 vim.o.inccommand = "split"
 vim.diagnostic.config({
     underline = true,
-    virtual_text = { spacing = 2, prefix = "●" },
+    virtual_text = false,
     float = { border = "rounded" },
     severity_sort = true,
 })
