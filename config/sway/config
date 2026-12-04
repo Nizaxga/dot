@@ -1,10 +1,11 @@
-font pango:IosevkaNLNice Nerd Font Medium 11
+font pango:IosevkaNLNice Nerd Font Medium 10
 
 set $mod      Mod4
 set $left     h
 set $down     j
 set $up       k
 set $right    l
+# set $term     ~/Projects/sucklesses/st/st
 set $term     ghostty
 
 set $appMenu  rofi -show drun -theme ~/.dot/config/rofi/sway.rasi
@@ -14,11 +15,18 @@ exec mako
 exec waybar
 exec dbus-update-activation-environment
 exec blueman-applet
+
 exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
 
 focus_follows_mouse yes
 mouse_warping container
+
+default_border normal
+default_floating_border normal
+
+gaps inner 2
+gaps outer 2
 
 bindsym $mod+$left          focus left
 bindsym $mod+$right         focus right
@@ -94,6 +102,10 @@ bindsym $mod+Shift+c    reload
 bindsym $mod+Shift+q    exec swaymsg exit
 
 for_window [app_id="pavucontrol"] floating enable
+for_window [app_id="blueman-manager"] floating enable
+# for_window [app_id="ghostty"] floating enable
+# for_window [app_id="st"] floating enable
+for_window [app_id="Nautilus"] floating enable
 for_window [window_role="dialog"] floating enable
 
 floating_modifier $mod normal
@@ -110,18 +122,18 @@ input * {
     repeat_delay 200
 }
 
-output * {
-    bg ~/Pictures/Wallpapers/Window-Wallaper/ThinkpadX1/ThinkPad-X1_wallpaper_3000x2000.png fill
-    scale 1.1
+input "2821:6862:ASUSTeK_ROG_OMNI_RECEIVER" {
+    scroll_factor 1
 }
 
-seat seat0 xcursor_theme breeze_cursors 20
+output * { 
+    # bg ~/Pictures/Wallpapers/Window-Wallaper/ThinkpadX1/ThinkPad-X1_wallpaper_3000x2000.png fill
+    bg ~/Pictures/Wallpapers/jpg/psl1hwbiae1d1.jpeg fill
+    allow_tearing yes
+    adaptive_sync on
+}
+
+# seat seat0 xcursor_theme breeze_cursors 32
+seat seat0 xcursor_theme Breeze_Light 32
 
 output HDMI-A-1 mode 2560x1440@144.000Hz
-
-exec swayidle -w \
-    timeout 300 'swaylock' \
-    timeout 420 'loginctl suspend' \
-    after-resume 'swaymsg "output * dpms on"' \
-    before-sleep 'swaylock' \
-    lock 'swaylock'
