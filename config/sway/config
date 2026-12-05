@@ -127,8 +127,7 @@ input "2821:6862:ASUSTeK_ROG_OMNI_RECEIVER" {
 }
 
 output * { 
-    # bg ~/Pictures/Wallpapers/Window-Wallaper/ThinkpadX1/ThinkPad-X1_wallpaper_3000x2000.png fill
-    bg ~/Pictures/Wallpapers/jpg/psl1hwbiae1d1.jpeg fill
+    bg ~/.dot/config/sway/wallpaper.jpeg fill
     allow_tearing yes
     adaptive_sync on
 }

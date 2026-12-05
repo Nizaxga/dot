@@ -1,4 +1,4 @@
-image=~/Pictures/Wallpapers/Window-Wallaper/ThinkpadX1/ThinkPad-X1_wallpaper_3000x2000.png
+image=~/.dot/config/sway/wallpaper.jpeg
 scaling=fill
 
 font=IosevkaNLNice Nerd Font
