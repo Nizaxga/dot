@@ -41,7 +41,8 @@ export VISUAL='nvim'
 
 # ---------- Aliases ----------
 alias vim=nvim
-alias ll="ls -lahG"
+alias ls="ls -lhG"
+alias ll="ls -a"
 alias du="du -ch -d 1"
 alias l="tree -aph -L 2"
 alias lg=lazygit

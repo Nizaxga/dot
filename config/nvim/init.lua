@@ -93,7 +93,6 @@ require('oil').setup({
     prompt_save_on_select_new_entry = false,
     view_options = { show_hidden = true },
     keymaps = {
-        ['yp'] = { "actions.yank_entry" },
         ["!"] = {
             "actions.open_cmdline",
             opts = { shorten_path = false },
@@ -256,6 +255,10 @@ vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "<S-n>", "Nzzzv")
 vim.keymap.set("n", "*", "*zzzv")
 vim.keymap.set("n", "#", "#zzzv")
+vim.keymap.set("n", "ga", function()
+    vim.fn.setreg("/", [[\<]] .. vim.fn.expand("<cword>") .. [[\>]])
+    vim.cmd.normal({ "zqn", bang = true })
+end)
 vim.keymap.set("n", "<leader>yp", function()
     local path = vim.fn.expand("%:p")
     vim.fn.setreg("+", path)

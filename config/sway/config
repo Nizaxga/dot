@@ -85,6 +85,12 @@ bindsym XF86AudioMicMute        exec pactl set-source-mute @DEFAULT_SOURCE@ togg
 bindsym XF86MonBrightnessDown   exec brightnessctl set 5%-
 bindsym XF86MonBrightnessUp     exec brightnessctl set +5%
 
+bindsym XF86AudioPlay           exec playerctl play-pause
+bindsym XF86AudioPause          exec playerctl pause
+bindsym XF86AudioNext           exec playerctl next
+bindsym XF86AudioPrev           exec playerctl previous
+bindsym XF86AudioStop           exec playerctl stop
+
 
 mode "resize" {
     bindsym k resize shrink height 50 px
@@ -126,7 +132,7 @@ input "2821:6862:ASUSTeK_ROG_OMNI_RECEIVER" {
     scroll_factor 1
 }
 
-output * { 
+output * {
     bg ~/.dot/config/sway/wallpaper.jpeg fill
     allow_tearing yes
     adaptive_sync on
