@@ -135,4 +135,9 @@ output * {
 # seat seat0 xcursor_theme breeze_cursors 32
 seat seat0 xcursor_theme Breeze_Light 32
 
+exec_always {
+    export XCURSOR_THEME=Breeze_Light
+    export XCURSOR_SIZE=32
+}
+
 output HDMI-A-1 mode 2560x1440@144.000Hz

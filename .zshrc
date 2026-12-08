@@ -1,4 +1,4 @@
-# Needed fd,rg,fzf,bat,lazygit
+# Needed fd,rg,fzf,bat,lazygit,delta,neovim,rofi,zed?,sway,waybar
 
 # ---------- History ----------
 HISTFILE=~/.zsh_history
