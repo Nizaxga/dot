@@ -6,10 +6,22 @@ HISTSIZE=50000
 SAVEHIST=50000
 setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE EXTENDED_HISTORY
 
+# ---------- Colors ----------
+if [[ $OSTYPE == darwin* ]]; then
+    export CLICOLOR=1
+    export LSCOLORS="ExGxFxdaCxDaDahbadacec"          # BSD ls
+    export LS_COLORS="di=1;34:ln=35:so=32:pi=33:ex=31:bd=34;46:cd=34;43:su=30;41:sg=30;46:tw=30;42:ow=30;43"  # for zsh completion only
+    alias ls="ls -lhG"
+else
+    (( $+commands[dircolors] )) && eval "$(dircolors -b)"
+    alias ls="ls -lh --color=auto"
+fi
+
 # ---------- Completion ----------
 autoload -Uz compinit && compinit
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' menu select
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 
 # ---------- Keys ----------
 bindkey -e
@@ -41,7 +53,7 @@ export VISUAL='nvim'
 
 # ---------- Aliases ----------
 alias vim=nvim
-alias ls="ls -lhG"
+alias ls="ls -lh --color=auto"
 alias ll="ls -a"
 alias du="du -ch -d 1"
 alias l="tree -aph -L 2"
