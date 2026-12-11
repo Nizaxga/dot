@@ -62,6 +62,8 @@ vim.pack.add({
     -- lsp stuff
     "https://github.com/mason-org/mason.nvim",
     "https://github.com/mason-org/mason-lspconfig.nvim",
+    'https://github.com/saghen/blink.lib',
+    { src = 'https://github.com/saghen/blink.cmp', version = vim.version.range("*") },
 })
 
 
@@ -99,6 +101,23 @@ require('oil').setup({
             desc = "Run command with selected file",
         },
     },
+})
+
+require('blink.cmp').setup({
+    keymap = {
+        preset = 'default',
+        ['<C-n>'] = { 'show', 'select_next', 'fallback' },
+        ['<CR>'] = { 'select_and_accept', 'fallback' },
+    },
+    completion = {
+        menu = {
+            border = "none",
+            scrollbar = false
+        },
+        documentation = { auto_show = false },
+    },
+    sources = { default = { 'buffer', 'snippets', 'lsp', 'path' } },
+    -- appearance = { nerd_font_variant = 'mono' }
 })
 
 require("quicker").setup({

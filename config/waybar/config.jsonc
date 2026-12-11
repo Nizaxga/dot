@@ -3,8 +3,7 @@
     "modules-left": [
         "sway/workspaces",
         "sway/mode",
-        "sway/scratchpad",
-        "sway/window"
+        "sway/scratchpad"
     ],
 
     "modules-right": [
