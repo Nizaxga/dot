@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
 	home.username = "nicek";
@@ -21,8 +21,15 @@
 			source ~/.dot/.zshrc
 		'';
 	};
+	imports = [
+		inputs.zen-browser.homeModules.beta 
+	];
+	programs.zen-browser = {
+		enable = true;
+		setAsDefaultBrowser = true;
+	};
 	home.file.".config/ghostty" = { source = ./config/ghostty; };
-	home.file.".config/sway/config" = { source = ./config/sway/config; };
+	home.file.".config/sway" = { source = ./config/sway; };
 	home.file.".config/waybar" = { source = ./config/waybar; };
 	home.file.".config/mako" = { source = ./config/mako; };
 	home.file.".config/rofi" = { source = ./config/rofi; };

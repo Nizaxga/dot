@@ -4,11 +4,16 @@
         nixpkgs.url = "nixpkgs/nixos-unstable";
         home-manager = {
             url = "github:nix-community/home-manager";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
+	    inputs.nixpkgs.follows = "nixpkgs";
+	};
+	zen-browser = {
+	    url = "github:0xc000022070/zen-browser-flake";
+	    inputs.nixpkgs.follows = "nixpkgs";
+	    inputs.home-manager.follows = "home-manager";
+	};
     };
 
-    outputs = { nixpkgs, home-manager, ... }: {
+    outputs = inputs@{ nixpkgs, home-manager, ... }: {
         nixosConfigurations.nixpad = nixpkgs.lib.nixosSystem{
             system = "x86_64-linux";
             modules = [
@@ -17,6 +22,9 @@
                     home-manager = {
                         useGlobalPkgs = true;
                         useUserPackages = true;
+			extraSpecialArgs = {
+			    inherit inputs;
+			};
                         users.nicek = import ./home.nix;
                         backupFileExtension = "bak";
                     };
