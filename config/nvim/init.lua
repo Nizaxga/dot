@@ -59,11 +59,8 @@ vim.pack.add({
     "https://github.com/kdheepak/lazygit.nvim",
     "https://github.com/stevearc/quicker.nvim",
     "https://github.com/ellisonleao/gruvbox.nvim",
-    -- lsp stuff
-    "https://github.com/mason-org/mason.nvim",
-    "https://github.com/mason-org/mason-lspconfig.nvim",
-    'https://github.com/saghen/blink.lib',
-    { src = 'https://github.com/saghen/blink.cmp', version = vim.version.range("*") },
+    "https://github.com/saghen/blink.lib",
+    { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("*") },
 })
 
 
@@ -136,8 +133,6 @@ require("quicker").setup({
     },
 })
 require("nvim-autopairs").setup()
-require('mason').setup()
-require("mason-lspconfig").setup { ensure_installed = {} }
 require('gitsigns').setup {
     signs                        = {
         add = { text = "▎" },
