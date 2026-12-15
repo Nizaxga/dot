@@ -2,6 +2,8 @@ require("vim._core.ui2").enable({ enable = true })
 
 -- options
 
+vim.g.loaded_netrwPlugin = 1
+vim.g.loaded_tutor_mode_plugin = 1
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 vim.o.wrap = false
@@ -44,9 +46,7 @@ vim.diagnostic.config({
     severity_sort = true,
 })
 vim.cmd.packadd("nvim.undotree")
-vim.cmd.packadd("nohlsearch")
 vim.cmd.packadd("nvim.difftool")
-vim.cmd.packadd("nvim.tohtml")
 vim.cmd.packadd("matchit")
 vim.cmd.packadd("cfilter")
 vim.pack.add({
@@ -57,12 +57,21 @@ vim.pack.add({
     "https://github.com/nvim-treesitter/nvim-treesitter",
     "https://github.com/lewis6991/gitsigns.nvim",
     "https://github.com/kdheepak/lazygit.nvim",
-    "https://github.com/stevearc/quicker.nvim",
     "https://github.com/ellisonleao/gruvbox.nvim",
     "https://github.com/saghen/blink.lib",
     { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("*") },
 })
 
+vim.lsp.config('*', { root_markers = { '.git' } })
+
+-- vim.lsp.config("lua-language-server", { cmd = { "lua-language-server" }, filetypes = { "lua" } })
+-- vim.lsp.enable("lua-language-server")
+-- vim.lsp.config("clangd", { cmd = { "clangd" }, filetypes = { "c" } })
+-- vim.lsp.enable("clangd")
+-- vim.lsp.config("rust-analyzer", { cmd = { "rust-analyzer" }, filetypes = { "rust" } })
+-- vim.lsp.enable("rust-analyzer")
+vim.lsp.config("gopls", { cmd = { "gopls" }, filetypes = { "go" } })
+vim.lsp.enable("gopls")
 
 local function lsp_format(bufnr)
     vim.lsp.buf.format({ bufnr = bufnr, async = false, })
@@ -115,22 +124,6 @@ require('blink.cmp').setup({
     },
     sources = { default = { 'buffer', 'snippets', 'lsp', 'path' } },
     -- appearance = { nerd_font_variant = 'mono' }
-})
-
-require("quicker").setup({
-    type_icons = { E = "E ", W = "W ", I = "I ", N = "N ", H = "H ", },
-    keys = {
-        {
-            ">",
-            function() require("quicker").expand({ before = 2, after = 2, add_to_existing = true }) end,
-            desc = "Expand quickfix context",
-        },
-        {
-            "<",
-            function() require("quicker").collapse() end,
-            desc = "Collapse quickfix context",
-        },
-    },
 })
 require("nvim-autopairs").setup()
 require('gitsigns').setup {
@@ -259,7 +252,9 @@ vim.keymap.set("n", "+", "<cmd>vertical resize +5<cr><cmd>resize +5<cr>")
 vim.keymap.set("n", "<leader>|", "<cmd>vsplit<cr>")
 vim.keymap.set("n", "<leader>_", "<cmd>split<cr>")
 vim.keymap.set("n", "-", "<cmd>Oil<cr>")
-vim.keymap.set("n", "<leader>q", function() require("quicker").toggle() end)
+vim.keymap.set("n", "<leader>q", function()
+    vim.cmd(vim.fn.getqflist({ winid = 0 }).winid ~= 0 and "cclose" or "copen")
+end)
 vim.keymap.set("n", "<leader>m", function() vim.diagnostic.setqflist() end)
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float)
 vim.keymap.set("n", "<leader>f", ":Fd ")
