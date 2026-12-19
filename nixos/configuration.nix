@@ -13,14 +13,13 @@
   # networking.wireless.enable = true;
   networking.networkmanager.enable = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  # services.flatpak.enable = true;
 
   fonts.packages = with pkgs; [
-	  noto-fonts
-	  noto-fonts-color-emoji
-	  nerd-fonts.fira-code
+      noto-fonts
+      noto-fonts-thai
+      noto-fonts-color-emoji
+      nerd-fonts.iosevka
   ];
-
 
   time.timeZone = "Asia/Bangkok";
   i18n.defaultLocale = "en_US.UTF-8";
@@ -64,24 +63,24 @@
     description = "nicek";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
-	wl-clipboard
-	cliphist
-	blueman
-	pavucontrol
-	ghostty
-    	ripgrep
-	fzf
-	fd
-	bat
-	tldr
-	mako
-	waybar
-	swaybg
-	lazygit
-	delta
-	rofi
-	spotify
-	zed-editor
+	  wl-clipboard
+	  cliphist
+	  blueman
+	  pavucontrol
+	  ghostty
+      ripgrep
+	  fzf
+	  fd
+	  bat
+	  tldr
+	  mako
+	  waybar
+	  swaybg
+	  lazygit
+	  delta
+	  rofi
+	  spotify
+	  zed-editor
     ];
   };
 
@@ -102,6 +101,12 @@
   programs.zsh.enable = true;
   users.users.nicek.shell = pkgs.zsh;
   programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    glibc
+    glibc.dev
+    gcc
+    clang
+  ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
