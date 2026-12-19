@@ -14,12 +14,22 @@
   networking.networkmanager.enable = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  fonts.packages = with pkgs; [
+  fonts = {
+    packages = with pkgs; [
       noto-fonts
-      noto-fonts-thai
       noto-fonts-color-emoji
       nerd-fonts.iosevka
-  ];
+    ];
+    fontconfig = {
+      enable = true;
+      defaultFonts = {
+      sansSerif = [ "Noto Sans" ];
+      serif = [ "Noto Serif" ];
+      monospace = [ "Noto Sans Mono" ];
+      };
+    };
+  };
+
 
   time.timeZone = "Asia/Bangkok";
   i18n.defaultLocale = "en_US.UTF-8";
@@ -54,8 +64,7 @@
     pulse.enable = true;
   };
 
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.libinput.enable = true;
+  services.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."nicek" = {
@@ -68,7 +77,7 @@
 	  blueman
 	  pavucontrol
 	  ghostty
-      ripgrep
+          ripgrep
 	  fzf
 	  fd
 	  bat
@@ -88,10 +97,18 @@
   nixpkgs.config.allowUnfree = true;
   environment.systemPackages = with pkgs; [
     kdePackages.breeze
+    gnomeExtensions.blur-my-shell
+    gnomeExtensions.focus-changer
+    gnomeExtensions.clipboard-indicator
+    gnome-tweaks
     neovim
     wget
     curl
     git
+    rustup
+    gcc
+    pkg-config
+    openssl
   ];
 
   programs.sway = {
@@ -102,10 +119,13 @@
   users.users.nicek.shell = pkgs.zsh;
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
-    glibc
-    glibc.dev
-    gcc
-    clang
+      glibc
+      glibc.dev
+      gcc
+      clang
+      openssl
+      zlib
+      stdenv.cc.cc.lib
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
