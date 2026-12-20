@@ -98,8 +98,6 @@
   environment.systemPackages = with pkgs; [
     kdePackages.breeze
     gnomeExtensions.blur-my-shell
-    gnomeExtensions.focus-changer
-    gnomeExtensions.clipboard-indicator
     refine
     neovim
     wget

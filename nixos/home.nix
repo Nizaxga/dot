@@ -5,31 +5,12 @@
 	home.homeDirectory = "/home/nicek";
 	dconf.enable = true;
 	dconf.settings = {
-		"org/gnome/desktop/wm/preferences" = {
-			resize-with-right-button = true;
-		};
-		"org/gnome/desktop/interface" = {
-			accent-color = "blue";
-		};
-		"org/gnome/desktop/input-sources" = {
-			xkb-options = [ "grp:caps_toggle" ];
-		};
-		"org/gnome/desktop/peripherals/touchpad" = {
-			scroll-speed = 0.5;
-		};
-		"org/gnome/desktop/peripherals/keyboard" = {
-			repeat = true;
-			delay = 200;
-			repeat-interval = 25;
-		};
-		"org/gnome/settings-daemon/plugins/media-keys" = {
-			custom-keybindings = [ "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/ghostty/" ];
-		};
-		"org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/ghostty" = {
-			name = "Open Ghostty";
-			command = "ghostty";
-			binding = "<Super>Return";
-		};
+		"org/gnome/desktop/wm/preferences" = { resize-with-right-button = true; };
+		"org/gnome/desktop/interface" = { accent-color = "blue"; };
+		"org/gnome/desktop/input-sources" = { xkb-options = [ "grp:caps_toggle" ]; };
+		"org/gnome/desktop/peripherals/touchpad" = { scroll-speed = 0.5; };
+		"org/gnome/settings-daemon/plugins/media-keys" = { custom-keybindings = [ "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/ghostty/" ]; };
+		"org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/ghostty" = { name = "Open Ghostty"; command = "ghostty"; binding = "<Super>Return"; };
 	};
 	programs.git = {
 		enable = true;
