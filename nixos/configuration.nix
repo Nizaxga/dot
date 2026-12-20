@@ -100,7 +100,7 @@
     gnomeExtensions.blur-my-shell
     gnomeExtensions.focus-changer
     gnomeExtensions.clipboard-indicator
-    gnome-tweaks
+    refine
     neovim
     wget
     curl
